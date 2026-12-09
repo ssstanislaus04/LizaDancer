@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>PINK SCULPT & DRAIN • Система питания для Лизы</title>
+  <style>
+    :root {
+      --bg-core: #12080d;
+      --bg-panel: #1c0e15;
+      --bg-card: #26131d;
+      --bg-input: #14090f;
+      --border-line: #3d1e2e;
+      --border-pink: rgba(244, 114, 182, 0.45);
+      --pink-main: #f472b6;
+      --pink-hot: #ec4899;
+      --pink-soft: #fbcfe8;
+      --rose-gold: #fb7185;
+      --mint-drain: #2dd4bf;
+      --amber-glow: #fbbf24;
+      --text-white: #fff1f2;
+      --text-silver: #e2c6d4;
+      --text-dim: #a88296;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-core);
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(236, 72, 153, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 28%, rgba(244, 114, 182, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #12080d 0%, #190b12 100%);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= НЕЖНЫЕ АНИМАЦИИ ================= */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pinkGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.45); }
+      50% { box-shadow: 0 0 20px 4px rgba(244, 114, 182, 0.25); }
+    }
+
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .reveal {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .d-1 { animation-delay: 0.06s; }
+    .d-2 { animation-delay: 0.12s; }
+    .d-3 { animation-delay: 0.18s; }
+    .d-4 { animation-delay: 0.24s; }
+    .d-5 { animation-delay: 0.30s; }
+
+    /* ================= КОНТЕЙНЕР ================= */
+    .wrapper {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 12px 12px 70px;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ */
+    .top-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink-hot), var(--pink-main), var(--rose-gold), var(--pink-hot));
+      background-size: 200% 200%;
+      animation: shimmerBar 4s ease infinite;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .system-tag {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink-main);
+      animation: pinkGlow 2s infinite;
+    }
+
+    .badge-tactical {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      background: rgba(236, 72, 153, 0.18);
+      border: 1px solid var(--border-pink);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-pdf {
+      width: 100%;
+      background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.3px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s, filter 0.18s;
+      animation: pinkGlow 3s infinite;
+    }
+
+    .btn-pdf:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-pdf:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= ПРИВЕТСТВИЕ ТРЕНЕРА ================= */
+    .hero-box {
+      background: linear-gradient(145deg, #24111b 0%, #160a10 100%);
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--pink-hot);
+      border-radius: var(--radius-lg);
+      padding: 18px 15px;
+      margin-bottom: 16px;
+    }
+
+    .coach-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--pink-main);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.28;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .coach-speech {
+      font-size: 13.5px;
+      color: var(--text-silver);
+      line-height: 1.58;
+      margin-bottom: 14px;
+    }
+
+    .coach-speech strong {
+      color: #fff;
+    }
+
+    .anthro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .anthro-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .anthro-item {
+      background: var(--bg-core);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .anthro-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .anthro-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--pink-main);
+      margin-top: 2px;
+    }
+
+    /* ================= СЕКЦИИ ================= */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      transition: border-color 0.25s;
+    }
+
+    .panel:hover {
+      border-color: #5c2a44;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-num {
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid var(--border-pink);
+      color: var(--pink-main);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-silver);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    /* ================= ВКУСОВЫЕ ПРЕДПОЧТЕНИЯ И ИСКЛЮЧЕНИЕ ================= */
+    .pref-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 580px) {
+      .pref-grid {
+        grid-template-columns: 1.4fr 0.6fr;
+      }
+    }
+
+    .love-box {
+      background: rgba(244, 114, 182, 0.08);
+      border: 1px solid var(--border-pink);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .ban-box {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .pref-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-love {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink-soft);
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-ban {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: line-through;
+    }
+
+    /* ================= СЕКЦИЯ 1: КАЛЬКУЛЯТОР КБЖУ ================= */
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group.full {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      letter-spacing: 0.4px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-line);
+      color: #fff;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--pink-hot);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    .kcal-banner {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.18) 0%, rgba(244, 63, 94, 0.1) 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .kcal-caption {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      letter-spacing: 0.6px;
+    }
+
+    .kcal-big {
+      font-size: 35px;
+      font-weight: 900;
+      color: #fff;
+      margin: 4px 0;
+    }
+
+    .kcal-sub {
+      font-size: 12px;
+      color: var(--text-silver);
+    }
+
+    .split-kcal-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .split-pill {
+      background: rgba(18, 8, 13, 0.72);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .split-pill-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .split-pill-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--pink-soft);
+      margin-top: 2px;
+    }
+
+    .forecast-box {
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .forecast-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint-drain);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .roadmap-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .roadmap-step {
+      background: var(--bg-core);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+    }
+
+    .roadmap-m {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--pink-main);
+      text-transform: uppercase;
+    }
+
+    .roadmap-w {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+      margin: 2px 0;
+    }
+
+    .roadmap-d {
+      font-size: 11px;
+      color: var(--text-silver);
+      line-height: 1.4;
+    }
+
+    .day-summary-bar {
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px solid var(--border-pink);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .macros-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .macros-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .macro-card {
+      background: var(--bg-core);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .macro-name {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .macro-grams {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      margin: 3px 0;
+    }
+
+    .macro-cal {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 5px;
+      background: #2b1621;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.45s ease;
+    }
+
+    .coach-tip {
+      background: rgba(236, 72, 153, 0.1);
+      border-left: 3px solid var(--pink-hot);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 12.5px;
+      color: var(--pink-soft);
+    }
+
+    /* ================= СЕКЦИЯ 2: ПРОТОКОЛ ОТ ОТЕКОВ ================= */
+    .drain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 600px) {
+      .drain-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .drain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .drain-head {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--mint-drain);
+      margin-bottom: 5px;
+    }
+
+    .drain-text {
+      font-size: 12.5px;
+      color: var(--text-silver);
+      line-height: 1.5;
+    }
+
+    /* ================= СЕКЦИЯ 3: ДВА ВАРИАНТА МЕНЮ (ТРЕНИРОВКИ / ВЫХОДНЫЕ) ================= */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: var(--bg-core);
+      border: 1px solid var(--border-line);
+      color: var(--text-silver);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(244, 63, 94, 0.25));
+      border-color: var(--pink-hot);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.2);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meal-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .meal-slot:hover {
+      border-color: var(--border-pink);
+      transform: translateX(3px);
+    }
+
+    .meal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meal-time {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--pink-soft);
+      background: rgba(236, 72, 153, 0.18);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .meal-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .meal-kcal-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--mint-drain);
+      background: rgba(45, 212, 191, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .meal-food {
+      font-size: 12.5px;
+      color: #fce7f3;
+      line-height: 1.55;
+    }
+
+    .meal-supps {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fbcfe8;
+      background: rgba(244, 114, 182, 0.1);
+      border: 1px dashed rgba(244, 114, 182, 0.4);
+      padding: 5px 9px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* ================= СЕКЦИЯ 4: ВИТАМИНЫ И БАДЫ ================= */
+    .supp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 620px) {
+      .supp-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .supp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .supp-card:hover {
+      border-color: var(--pink-hot);
+    }
+
+    .supp-card.checked {
+      border-color: var(--mint-drain);
+      background: rgba(45, 212, 191, 0.08);
+    }
+
+    .supp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .supp-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid #6b3551;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .supp-card.checked .check-box {
+      background: var(--mint-drain);
+      border-color: var(--mint-drain);
+      color: #042f2e;
+      font-weight: 900;
+    }
+
+    .supp-dose {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-soft);
+      background: rgba(236, 72, 153, 0.18);
+      padding: 3px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .supp-why {
+      font-size: 12px;
+      color: var(--text-silver);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .supp-when {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff1f2;
+    }
+
+    .supp-when span {
+      color: var(--mint-drain);
+    }
+
+    /* ================= ПЕЧАТЬ В PDF ================= */
+    @media print {
+      body, html {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .btn-pdf, .mode-switch {
+        display: none !important;
+      }
+      .app-container, .wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .timeline {
+        display: flex !important;
+      }
+      .top-bar, .hero-box, .panel, .anthro-item, .macro-card, .meal-slot, .drain-card, .supp-card, .forecast-box, .roadmap-step, .split-pill {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        animation: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      h1, .panel-title, .kcal-big, .macro-grams, .meal-title, .supp-name, .roadmap-w, .split-pill-val {
+        color: #0f172a !important;
+      }
+      .coach-speech, .panel-desc, .meal-food, .drain-text, .supp-why, .roadmap-d {
+        color: #334155 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- ШАПКА -->
+    <header class="top-bar reveal">
+      <div class="top-meta">
+        <div class="system-tag">
+          <span class="status-led"></span>
+          <span>PINK GLUTE & DRAIN • ЛИЗА</span>
+        </div>
+        <span class="badge-tactical">ЦЕЛЬ: −8 КГ ЗА 3 МЕСЯЦА (66 → 58 КГ)</span>
+      </div>
+      <button class="btn-pdf" onclick="window.print()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        Сохранить программу в PDF
+      </button>
+    </header>
+
+    <!-- ПРИВЕТСТВИЕ -->
+    <section class="hero-box reveal d-1">
+      <div class="coach-label">Персональная система от твоего тренера</div>
+      <h1>Привет, Лиза! План на 3 месяца: минус 8 кг, убираем отёки и делаем упругие ягодицы</h1>
+      <p class="coach-speech">
+        Лиза, у нас чёткая и полностью реальная цель: за <strong>3 месяца (12–13 недель) уйти с 66 кг до ~58 кг</strong>, слив лишние отёки (первые 1.5–2 кг уйдут за счёт воды) и спалив ~6 кг чистого жира, при этом сохранив и подкачав ягодицы на наших <strong>3 тренировках в неделю по 1.5 часа</strong>. Я точно пересчитал калораж с разделением на <strong>тренировочные и выходные дни</strong> под твою привычку плотно завтракать. *(Питание под ночные танцевальные смены соберём отдельно, когда будешь вылетать на работу!)*
+      </p>
+
+      <div class="anthro-grid">
+        <div class="anthro-item">
+          <div class="anthro-lbl">Возраст</div>
+          <div class="anthro-val">27 лет</div>
+        </div>
+        <div class="anthro-item">
+          <div class="anthro-lbl">Рост</div>
+          <div class="anthro-val">161 см</div>
+        </div>
+        <div class="anthro-item">
+          <div class="anthro-lbl">Цель веса</div>
+          <div class="anthro-val">66 → 58 кг</div>
+        </div>
+        <div class="anthro-item">
+          <div class="anthro-lbl">Срок</div>
+          <div class="anthro-val">3 месяца</div>
+        </div>
+        <div class="anthro-item">
+          <div class="anthro-lbl">Зал</div>
+          <div class="anthro-val">3 × 1.5 ч</div>
+        </div>
+        <div class="anthro-item">
+          <div class="anthro-lbl">Фокус</div>
+          <div class="anthro-val">Жир + Попа</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКУСЫ И ИСКЛЮЧЕНИЕ -->
+    <section class="panel reveal d-1" style="padding: 14px;">
+      <div class="pref-grid">
+        <div class="love-box">
+          <div class="pref-title" style="color: var(--pink-soft);">💖 Фавориты Лизы (основа рациона):</div>
+          <div class="tag-row">
+            <span class="tag-love">Свежие и запечённые овощи</span>
+            <span class="tag-love">Творог и сырники</span>
+            <span class="tag-love">Рыба и морепродукты</span>
+            <span class="tag-love">Сухофрукты (курага, финики, чернослив)</span>
+            <span class="tag-love">Плотный завтрак + кофе/чай</span>
+          </div>
+        </div>
+        <div class="ban-box">
+          <div class="pref-title" style="color: #fda4af;">🚫 Исключено:</div>
+          <div class="tag-row">
+            <span class="tag-ban">Баклажаны</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 1: КАЛЬКУЛЯТОР КБЖУ И ВОДЫ -->
+    <section class="panel reveal d-2">
+      <div class="panel-head">
+        <span class="panel-num">01</span>
+        <h2 class="panel-title">Точный калькулятор под −8 кг за 3 месяца</h2>
+      </div>
+      <p class="panel-desc">
+        Чтобы гарантированно скинуть <strong>8 кг за 90 дней</strong> без голодовок и срывов, нам нужен средний ежедневный дефицит <strong>~500–520 ккал</strong> (1.5–2 кг уйдёт за счёт снятия отёков + ~6 кг жировой ткани). <strong>Важно:</strong> каждые минус 2 кг обновляй свой вес в поле ниже, чтобы мы не упёрлись в плато!
+      </p>
+
+      <div class="calc-inputs">
+        <div class="input-group">
+          <label for="wLiza">Вес сейчас (кг)</label>
+          <input type="number" id="wLiza" value="66" min="45" max="110" step="0.5" oninput="recalcLiza()">
+        </div>
+        <div class="input-group">
+          <label for="hLiza">Рост (см)</label>
+          <input type="number" id="hLiza" value="161" min="140" max="195" oninput="recalcLiza()">
+        </div>
+        <div class="input-group">
+          <label for="aLiza">Возраст (лет)</label>
+          <input type="number" id="aLiza" value="27" min="18" max="65" oninput="recalcLiza()">
+        </div>
+        <div class="input-group">
+          <label for="goalLiza">Темп снижения веса</label>
+          <select id="goalLiza" onchange="recalcLiza()">
+            <option value="520" selected>Цель: −8 кг за 3 мес. (Дефицит −520 ккал/сут)</option>
+            <option value="350">Мягкий темп: −5…6 кг за 3 мес. (−350 ккал/сут)</option>
+            <option value="0">Удержание формы (когда дойдём до 58 кг)</option>
+          </select>
+        </div>
+        <div class="input-group full">
+          <label for="actLiza">Бытовая активность + 3 силовые по 1.5 часа</label>
+          <select id="actLiza" onchange="recalcLiza()">
+            <option value="1.44" selected>3 силовые (1.5 ч) + 8–10 тыс. шагов (или 25 мин дорожки в плохую погоду)</option>
+            <option value="1.35">3 силовые (1.5 ч) + мало шагов из-за погоды (до 4–5 тыс. шагов)</option>
+            <option value="1.52">3 силовые (1.5 ч) + высокая ходьба (12 000+ шагов в день)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kcal-banner">
+        <div class="kcal-caption">Среднесуточная норма для гарантированного минуса</div>
+        <div class="kcal-big" id="lOutKcal">1 453 ккал</div>
+        <div class="kcal-sub" id="lOutSub">Твой расход (TDEE): 1 973 ккал • Чистый дефицит: −520 ккал/сут</div>
+
+        <div class="split-kcal-row">
+          <div class="split-pill">
+            <div class="split-pill-lbl">🍑 В день тренировки (3 раза/нед)</div>
+            <div class="split-pill-val" id="lOutTrainKcal">~1 513 ккал</div>
+          </div>
+          <div class="split-pill">
+            <div class="split-pill-lbl">🌸 В выходной день (4 раза/нед)</div>
+            <div class="split-pill-val" id="lOutRestKcal">~1 408 ккал</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="forecast-box">
+        <div class="forecast-head" id="lForecastHead">📉 Прогноз результата за 3 месяца: −7.9 кг (66.0 → 58.1 кг)</div>
+        <div style="font-size: 12px; color: var(--text-silver);" id="lForecastNote">
+          Расчёт точный: ~6.1 кг чистого жира (за счёт дефицита 520 ккал × 90 дней) + ~1.8 кг за счёт снятия отёков. Ниже безопасной границы базового обмена (1 345 ккал) мы не опускаемся!
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-step">
+            <div class="roadmap-m">Месяц 1 (Слив + старт)</div>
+            <div class="roadmap-w">66 → 62.5 кг</div>
+            <div class="roadmap-d">Уходит лишняя вода и первые 1.8–2 кг жира, пропадает тяжесть в ногах.</div>
+          </div>
+          <div class="roadmap-step">
+            <div class="roadmap-m">Месяц 2 (Жиросжигание)</div>
+            <div class="roadmap-w">62.5 → 60 кг</div>
+            <div class="roadmap-d">Талия заметно сужается, корректируем вес в калькуляторе, ягодицы становятся плотнее.</div>
+          </div>
+          <div class="roadmap-step">
+            <div class="roadmap-m">Месяц 3 (Доводка формы)</div>
+            <div class="roadmap-w">60 → 58 кг</div>
+            <div class="roadmap-d">Финальная полировка рельефа перед возвращением к работе и выход на поддержку.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="macros-grid">
+        <div class="macro-card">
+          <div class="macro-name">Белки (1.9 г/кг)</div>
+          <div class="macro-grams" id="lOutP">125 г</div>
+          <div class="macro-cal" id="lOutPKcal">500 ккал • Форма ягодиц</div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: 100%; background: var(--pink-hot);"></div>
+          </div>
+        </div>
+
+        <div class="macro-card">
+          <div class="macro-name">Жиры (0.85 г/кг)</div>
+          <div class="macro-grams" id="lOutF">56 г</div>
+          <div class="macro-cal" id="lOutFKcal">504 ккал • Женский цикл</div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: 100%; background: var(--amber-glow);"></div>
+          </div>
+        </div>
+
+        <div class="macro-card">
+          <div class="macro-name">Углеводы (Тонус)</div>
+          <div class="macro-grams" id="lOutC">112 г</div>
+          <div class="macro-cal" id="lOutCKcal">448 ккал • Сила в зале</div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: 100%; background: var(--pink-main);"></div>
+          </div>
+        </div>
+
+        <div class="macro-card">
+          <div class="macro-name">Вода (Дренаж)</div>
+          <div class="macro-grams" id="lOutW">2.3 л</div>
+          <div class="macro-cal">+ 0.5 л на тренировке</div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: 100%; background: var(--mint-drain);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coach-tip" id="lCoachAlert">
+        <strong>Главное условие тренера для −8 кг без голода:</strong> При росте 161 см нельзя резать еду до 1 100 ккал — встанет обмен веществ и посыпятся ягодицы. Поэтому держим еду на комфортных <strong>1 400–1 500 ккал</strong>, а недостающие 200 ккал расхода в плохую погоду добираем <strong>ходьбой на дорожке в зале (20–25 мин в горку после силовой)</strong> или активностью дома.
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 2: ПРОТОКОЛ СНЯТИЯ ОТЕКОВ -->
+    <section class="panel reveal d-2">
+      <div class="panel-head">
+        <span class="panel-num">02</span>
+        <h2 class="panel-title">4 правила, чтобы вес стабильно падал и ушли отёки</h2>
+      </div>
+      <div class="drain-grid">
+        <div class="drain-card">
+          <div class="drain-head">⚖️ 1. Точность в граммах = гарантия −8 кг</div>
+          <div class="drain-text">
+            Лишняя ложка масла в салат (+120 ккал), горсть сухофруктов «на глаз» (+150 ккал) и капучино с молоком (+140 ккал) полностью «съедают» дефицит. Первые 3 недели взвешивай крупы <strong>сухими</strong>, рыбу/мясо <strong>сырыми</strong>, а масло и сухофрукты — на кухонных весах.
+          </div>
+        </div>
+        <div class="drain-card">
+          <div class="drain-head">💧 2. Парадокс воды + Кофе без скрытых калорий</div>
+          <div class="drain-text">
+            Выпивай <strong>2.2–2.3 л чистой воды</strong> равномерно до 19:30. Кофе и чай пей сколько хочешь, но без сахара, сиропов и жирного молока (допускается американо или 30–50 мл молока 1.5% утром). На каждую чашку кофе — стакан воды!
+          </div>
+        </div>
+        <div class="drain-card">
+          <div class="drain-head">🧂 3. Скрытая соль и курага против отёков</div>
+          <div class="drain-text">
+            Слабосолёную рыбу и сыр ставь строго на <strong>завтрак</strong>, а ужин делай почти пресным (лимон, перец, травы). Порция кураги/чернослива (строго 20–25 г в день!) даст калий, который мягко выведет лишнюю воду из лица и ног.
+          </div>
+        </div>
+        <div class="drain-card">
+          <div class="drain-head">🚶‍♀️ 4. Добор расхода в плохую погоду</div>
+          <div class="drain-text">
+            После танцев тело привыкло много двигаться. Чтобы за 3 месяца сжечь ровно 8 кг, в конце каждой из 3 тренировок делай <strong>20–25 минут быстрой ходьбы в горку (уклон 6–8%, 5 км/ч)</strong>, а в выходные старайся нахаживать 8–10 тыс. шагов (или делай дома 20-минутную шаговую разминку).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 3: ДВА ВАРИАНТА ПИТАНИЯ (ТРЕНИРОВОЧНЫЕ И ВЫХОДНЫЕ ДНИ) -->
+    <section class="panel reveal d-3">
+      <div class="panel-head">
+        <span class="panel-num">03</span>
+        <h2 class="panel-title">Выверенное меню с точной граммовкой: Зал и Выходной</h2>
+      </div>
+      <p class="panel-desc">
+        Я точно пересчитал порции каждого блюда, чтобы <strong>средняя недельная калорийность держалась ровно на ~1 430–1 450 ккал</strong>, а белок не падал ниже 120 г. Плотный завтрак, рыба, творог, овощи, сухофрукты (и 0 баклажанов!). Переключай режимы:
+      </p>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="switchLizaDay('train', this)">🍑 Тренировочный день (~1 500 ккал)</button>
+        <button class="mode-btn" onclick="switchLizaDay('rest', this)">🌸 Выходной день (~1 380 ккал)</button>
+      </div>
+
+      <!-- ВАРИАНТ 1: ТРЕНИРОВОЧНЫЙ ДЕНЬ -->
+      <div class="timeline" id="lizaTrain">
+        <div class="day-summary-bar">
+          <span>ИТОГО ЗА ТРЕНИРОВОЧНЫЙ ДЕНЬ: <strong>1 500 ккал</strong></span>
+          <span>Б: ~124 г • Ж: ~54 г • У: ~128 г</span>
+        </div>
+
+        <div class="meal-slot" style="border-color: var(--pink-hot);">
+          <div class="meal-top">
+            <span class="meal-time">1. Плотный завтрак (через 30–40 мин после подъёма)</span>
+            <span class="meal-title">Главная загрузка дня + Кофе/Чай без сахара</span>
+            <span class="meal-kcal-badge">~490 ккал</span>
+          </div>
+          <div class="meal-food">
+            • <strong>Вариант А (Солёный):</strong> Омлет из <strong>2 целых яиц + 2 яичных белков</strong> + слабосолёная красная рыба (<strong>35 г</strong>) + свежие овощи (огурец, помидор, перец — 150 г) + <strong>1 цельнозерновой тост (35 г)</strong> + 35 г авокадо.<br>
+            • <strong>Вариант Б (Сладкий):</strong> Сырники из <strong>творога 2–5% (180 г)</strong> + 1 яйцо + 20 г рисовой муки (жарить на сухой сковороде/капле масла) + йогурт 2% (50 г) + <strong>курага или изюм (25 г)</strong> + кофе/чай.
+          </div>
+          <div class="meal-supps">💊 С завтраком: Витамин D3 + K2, Омега-3 (1000 мг)</div>
+        </div>
+
+        <div class="meal-slot">
+          <div class="meal-top">
+            <span class="meal-time">2. За 1.5–2 часа до тренировки (1.5 часа на ягодицы)</span>
+            <span class="meal-title">Обед-заряд перед силовой работой</span>
+            <span class="meal-kcal-badge">~440 ккал</span>
+          </div>
+          <div class="meal-food">
+            • <strong>Филе нежирной рыбы</strong> (треска, дорадо, сибас, судак — <strong>160 г в сыром виде</strong>) или куриная грудка / очищенные креветки (160 г).<br>
+            • <strong>Гарнир:</strong> Гречка, киноа или рис (строго <strong>50 г в сухом виде</strong> ≈ 130 г готового) + большой салат из свежих овощей (огурцы, черри, салат, перец — <strong>без баклажанов!</strong>) с <strong>1 ч. ложкой (5 г)</strong> оливкового масла.
+          </div>
+          <div class="meal-supps">⚡ За 20 мин до зала: Чёрный кофе или зелёный чай + 3 г Цитруллина</div>
+        </div>
+
+        <div class="meal-slot">
+          <div class="meal-top">
+            <span class="meal-time">3. Лёгкий перекус (после зала или днём)</span>
+            <span class="meal-title">Белково-калиевый перекус к чаю/кофе</span>
+            <span class="meal-kcal-badge">~240 ккал</span>
+          </div>
+          <div class="meal-food">
+            • Мягкий <strong>творог 2–5% (130 г)</strong> (или 1 порция сывороточного изолята на воде) + <strong>курага / чернослив (строго 25 г)</strong> + 4–5 шт. миндаля (5 г). Закрывает сладкое, питает ягодицы и выводит лишнюю воду!
+          </div>
+        </div>
+
+        <div class="meal-slot">
+          <div class="meal-top">
+            <span class="meal-time">4. Лёгкий дренажный ужин (за 3 часа до сна)</span>
+            <span class="meal-title">Чистый белок + Овощи (минимум соли)</span>
+            <span class="meal-kcal-badge">~330 ккал</span>
+          </div>
+          <div class="meal-food">
+            • <strong>Запечённая белая рыба (судак, треска, минтай, хек — 170 г)</strong> или креветки/кальмары (180 г) с лимонным соком и специями без соли.<br>
+            • <strong>Овощи:</strong> Запечённые кабачки, брокколи, цветная капуста или свежий салат из огурцов и рукколы (250 г) + <strong>1 ч. ложка (5 г)</strong> оливкового масла + 1 варёный яичный белок.
+          </div>
+          <div class="meal-supps">🌙 За 40 мин до сна: Магний Глицинат (400 мг)</div>
+        </div>
+      </div>
+
+      <!-- ВАРИАНТ 2: ВЫХОДНОЙ ДЕНЬ (БЕЗ ТРЕНИРОВКИ) -->
+      <div class="timeline" id="lizaRest" style="display: none;">
+        <div class="day-summary-bar">
+          <span>ИТОГО ЗА ВЫХОДНОЙ ДЕНЬ: <strong>1 380 ккал</strong></span>
+          <span>Б: ~120 г • Ж: ~53 г • У: ~100 г</span>
+        </div>
+
+        <div class="meal-slot" style="border-color: var(--pink-hot);">
+          <div class="meal-top">
+            <span class="meal-time">1. Плотный завтрак выходного дня</span>
+            <span class="meal-title">Сытный старт + Любимый кофе/чай</span>
+            <span class="meal-kcal-badge">~480 ккал</span>
+          </div>
+          <div class="meal-food">
+            • <strong>Шакшука из 2 целых яиц + 2 белков</strong> с томатами (150 г), сладким перцем и сыром фета/лёгким сыром (<strong>25 г</strong>) + <strong>1 цельнозерновой тост (35 г)</strong>.<br>
+            • На десерт к кофе: <strong>20–25 г кураги или чернослива</strong> + 10 г горького шоколада (85%).
+          </div>
+          <div class="meal-supps">💊 С завтраком: Витамин D3 + K2, Омега-3 (1000 мг)</div>
+        </div>
+
+        <div class="meal-slot">
+          <div class="meal-top">
+            <span class="meal-time">2. Дневной перекус (лёгкость вместо тяжёлого обеда)</span>
+            <span class="meal-title">Творожно-ягодный боул</span>
+            <span class="meal-kcal-badge">~250 ккал</span>
+          </div>
+          <div class="meal-food">
+            • В день отдыха держим углеводы чуть ниже для ускорения жиросжигания: <strong>творог 2–5% (160 г)</strong> + 2 ст. ложки натурального йогурта 2% (40 г) + <strong>15 г сухофруктов</strong> (или 80 г ягод) + кофе/чай.
+          </div>
+        </div>
+
+        <div class="meal-slot">
+          <div class="meal-top">
+            <span class="meal-time">3. Основной приём (16:00 – 17:00)</span>
+            <span class="meal-title">Рыба и запечённые овощи</span>
+            <span class="meal-kcal-badge">~390 ккал</span>
+          </div>
+          <div class="meal-food">
+            • <strong>Запечённая форель / лосось (120 г)</strong> (или 170 г белой рыбы + 1 ч.л. масла) + большая порция запечённых или свежих овощей (цукини, болгарский перец, стручковая фасоль, шампиньоны — 250 г, <strong>без баклажанов!</strong>).
+          </div>
+        </div>
+
+        <div class="meal-slot">
+          <div class="meal-top">
+            <span class="meal-time">4. Лёгкий вечерний приём (за 3 часа до сна)</span>
+            <span class="meal-title">Лимфодренажный финиш дня</span>
+            <span class="meal-kcal-badge">~260 ккал</span>
+          </div>
+          <div class="meal-food">
+            • Салат с <strong>креветками / кальмарами или куриным филе (140 г)</strong>, свежим огурцом, листьями салата, зеленью и <strong>1 варёным яйцом</strong>, заправленный соком лимона и 1 ч.л. масла. Минимум соли — утром минус на весах!
+          </div>
+          <div class="meal-supps">🌙 За 40 мин до сна: Магний Глицинат (400 мг)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ 4: ВИТАМИНЫ И БАДЫ -->
+    <section class="panel reveal d-4">
+      <div class="panel-head">
+        <span class="panel-num">04</span>
+        <h2 class="panel-title">Стек витаминов и БАДов для Лизы (Тонус, лимфа и ягодицы)</h2>
+      </div>
+      <p class="panel-desc">
+        Подобрал аккуратный женский стек на эти 3 месяца: он помогает выводить лишнюю воду, укрепляет сосуды и вены (суперважно для танцовщицы на каблуках!), поддерживает кожу при похудении на 8 кг и ускоряет восстановление ягодиц после 1.5-часовых тренировок. Нажимай на карточки, чтобы отмечать приём:
+      </p>
+
+      <div class="supp-grid">
+        <div class="supp-card" onclick="this.classList.toggle('checked')">
+          <div class="supp-head">
+            <div class="supp-name"><span class="check-box">✓</span> Магний Глицинат + Витамин B6</div>
+            <span class="supp-dose">400 мг</span>
+          </div>
+          <div class="supp-why">
+            <strong>Главный минерал против женских отёков и спазмов:</strong> регулирует водно-солевой баланс, убирает предменструальную задержку жидкости, расслабляет мышцы ног и делает сон глубоким.
+          </div>
+          <div class="supp-when"><span>Когда пить:</span> Вечером за 30–40 минут до сна.</div>
+        </div>
+
+        <div class="supp-card" onclick="this.classList.toggle('checked')">
+          <div class="supp-head">
+            <div class="supp-name"><span class="check-box">✓</span> Омега-3 (EPA + DHA)</div>
+            <span class="supp-dose">1000–1500 мг</span>
+          </div>
+          <div class="supp-why">
+            Улучшает микроциркуляцию крови и лимфы, снижает микровоспаления в мышцах после интенсивной работы на ягодицы, питает кожу и поддерживает женский гормональный фон.
+          </div>
+          <div class="supp-when"><span>Когда пить:</span> Утром во время плотного завтрака.</div>
+        </div>
+
+        <div class="supp-card" onclick="this.classList.toggle('checked')">
+          <div class="supp-head">
+            <div class="supp-name"><span class="check-box">✓</span> Витамин D3 + K2</div>
+            <span class="supp-dose">2000–5000 МЕ</span>
+          </div>
+          <div class="supp-why">
+            При пасмурной погоде уровень D3 падает, из-за чего появляется вялость и замедляется метаболизм. Возвращает энергию, мышечный тонус и укрепляет связки.
+          </div>
+          <div class="supp-when"><span>Когда пить:</span> Утром за завтраком вместе с яйцами или рыбой.</div>
+        </div>
+
+        <div class="supp-card" onclick="this.classList.toggle('checked')">
+          <div class="supp-head">
+            <div class="supp-name"><span class="check-box">✓</span> Коллаген + Витамин С</div>
+            <span class="supp-dose">10 г / день</span>
+          </div>
+          <div class="supp-why">
+            Отвечает за упругость кожи на ягодицах и бёдрах (профилактика целлюлита при похудении) и защищает колени и голеностоп во время приседов, выпадов и танцев.
+          </div>
+          <div class="supp-when"><span>Когда пить:</span> Утром натощак за 30 минут до завтрака, растворив в воде.</div>
+        </div>
+
+        <div class="supp-card" onclick="this.classList.toggle('checked')">
+          <div class="supp-head">
+            <div class="supp-name"><span class="check-box">✓</span> Калий + Рутин (Витамин Р) — по желанию</div>
+            <span class="supp-dose">Курс 1 мес.</span>
+          </div>
+          <div class="supp-why">
+            Идеальная связка для лимфодренажа и лёгкости в ногах: Рутин укрепляет стенки капилляров и предотвращает застой жидкости в голенях, а Калий усиливает эффект от сухофруктов и овощей.
+          </div>
+          <div class="supp-when"><span>Когда пить:</span> Днём во время еды.</div>
+        </div>
+
+        <div class="supp-card" onclick="this.classList.toggle('checked')">
+          <div class="supp-head">
+            <div class="supp-name"><span class="check-box">✓</span> Сывороточный протеин (Изолят)</div>
+            <span class="supp-dose">1 порция (25–30 г)</span>
+          </div>
+          <div class="supp-why">
+            Удобный десертный способ добрать норму белка (125 г) без лишних калорий. Можно взбить с водой/молоком после тренировки или добавить в творог.
+          </div>
+          <div class="supp-when"><span>Когда пить:</span> Сразу после 1.5-часовой тренировки или на перекус.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function recalcLiza() {
+      const w = parseFloat(document.getElementById('wLiza').value) || 66;
+      const h = parseFloat(document.getElementById('hLiza').value) || 161;
+      const a = parseFloat(document.getElementById('aLiza').value) || 27;
+      const goalDef = parseFloat(document.getElementById('goalLiza').value);
+      const act = parseFloat(document.getElementById('actLiza').value) || 1.44;
+
+      // Формула Миффлина-Сан Жеора для женщины (-161)
+      const bmr = (10 * w) + (6.25 * h) - (5 * a) - 161;
+      const tdee = Math.round(bmr * act);
+
+      // Безопасный нижний порог для женского здоровья и сохранения ягодиц (~98% BMR, но не ниже 1320 ккал)
+      const minSafeKcal = Math.max(1320, Math.round(bmr * 0.98));
+      const rawTarget = tdee - goalDef;
+      const isCapped = goalDef > 0 && rawTarget < minSafeKcal;
+      const targetKcal = goalDef > 0 ? Math.max(minSafeKcal, rawTarget) : tdee;
+      const actualDef = Math.max(0, tdee - targetKcal);
+
+      // Умное циклирование: +60 ккал в тренировочные (3 дня), -45 ккал в выходные (4 дня) => среднее за неделю = targetKcal
+      const trainKcal = targetKcal + 60;
+      const restKcal = targetKcal - 45;
+
+      // БЖУ под гарантированное сжигание 8 кг за 3 месяца с сохранением ягодиц:
+      // Белок: 1.9 г/кг
+      const pG = Math.round(w * 1.9);
+      const pKcal = pG * 4;
+
+      // Жиры: 0.85 г/кг (минимум 50 г для женского цикла и кожи)
+      const fG = Math.max(50, Math.round(w * 0.85));
+      const fKcal = fG * 9;
+
+      // Углеводы: остаток калорий
+      const cKcal = Math.max(320, targetKcal - pKcal - fKcal);
+      const cG = Math.round(cKcal / 4);
+
+      // Вода: ~35 мл/кг для активного лимфодренажа
+      const waterL = (w * 0.035).toFixed(1);
+
+      // Точный прогноз потери веса за 3 месяца (90 дней): жир (1 кг = 7700 ккал) + слив отёков (~1.8 кг)
+      const fatLoss90 = (actualDef * 90) / 7700;
+      const waterLoss = actualDef > 0 ? 1.8 : 0;
+      const totalLoss90 = (fatLoss90 + waterLoss);
+      const finalWeight = Math.max(48, w - totalLoss90);
+
+      document.getElementById('lOutKcal').textContent = targetKcal.toLocaleString('ru-RU') + ' ккал';
+      document.getElementById('lOutTrainKcal').textContent = '~' + trainKcal.toLocaleString('ru-RU') + ' ккал';
+      document.getElementById('lOutRestKcal').textContent = '~' + restKcal.toLocaleString('ru-RU') + ' ккал';
+
+      let subText = `Твой расход (TDEE): ${tdee.toLocaleString('ru-RU')} ккал • `;
+      if (actualDef > 0) {
+        subText += `Чистый дефицит: −${actualDef} ккал/сут`;
+      } else {
+        subText += `Удержание веса и тонуса`;
+      }
+      document.getElementById('lOutSub').textContent = subText;
+
+      if (actualDef > 0) {
+        document.getElementById('lForecastHead').textContent =
+          `📉 Прогноз результата за 3 месяца: −${totalLoss90.toFixed(1)} кг (${w.toFixed(1)} → ${finalWeight.toFixed(1)} кг)`;
+        let fNote = `Расчёт точный: ~${fatLoss90.toFixed(1)} кг чистого жира (дефицит ${actualDef} ккал × 90 дней) + ~1.8 кг за счёт снятия отёков. Безопасный минимум обмена (${minSafeKcal} ккал) соблюдён!`;
+        if (isCapped) {
+          fNote += ` ⚠️ При низкой ходьбе мы упёрлись в безопасный порог калорий — добавь 20–25 мин дорожки в зале, чтобы уверенно забрать полные −8 кг!`;
+        }
+        document.getElementById('lForecastNote').textContent = fNote;
+      } else {
+        document.getElementById('lForecastHead').textContent = `✨ Режим удержания формы (${w.toFixed(1)} кг)`;
+        document.getElementById('lForecastNote').textContent = `Вес стабилен, все калории работают на рельеф, упругость ягодиц и восстановление.`;
+      }
+
+      document.getElementById('lOutP').textContent = pG + ' г';
+      document.getElementById('lOutPKcal').textContent = `${pKcal} ккал • Форма ягодиц`;
+
+      document.getElementById('lOutF').textContent = fG + ' г';
+      document.getElementById('lOutFKcal').textContent = `${fKcal} ккал • Женский цикл`;
+
+      document.getElementById('lOutC').textContent = cG + ' г';
+      document.getElementById('lOutCKcal').textContent = `${cG * 4} ккал • Сила в зале`;
+
+      document.getElementById('lOutW').textContent = waterL + ' л';
+    }
+
+    function switchLizaDay(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('lizaTrain').style.display = (mode === 'train') ? 'flex' : 'none';
+      document.getElementById('lizaRest').style.display = (mode === 'rest') ? 'flex' : 'none';
+    }
+
+    window.addEventListener('DOMContentLoaded', recalcLiza);
+  </script>
+</body>
+</html>
